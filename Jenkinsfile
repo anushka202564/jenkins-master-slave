@@ -1,6 +1,12 @@
 pipeline {
     agent { label 'jslave-teamA' }
 
+    options {
+        buildDiscarder(
+            logRotator(numToKeepStr: '2', artifactNumToKeepStr: '2')
+        )
+    }
+    
      tools {
         maven 'mvn-3.9.12'
     }
